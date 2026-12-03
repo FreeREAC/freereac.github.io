@@ -23,5 +23,7 @@ libreac6	1.10.0	-	bookworm/amd64 bookworm/arm64 trixie/amd64 trixie/arm64
 libreac7	1.11.0	-	bookworm/amd64 bookworm/arm64 trixie/amd64 trixie/arm64
 reac-pw	1.0.43	-	bookworm/amd64 bookworm/arm64 trixie/amd64 trixie/arm64
 reac-pw	1.0.44	-	trixie/amd64 trixie/arm64
+reac-pw	1.0.45	full	trixie/amd64 trixie/arm64
 reac-pw-dev	1.0.44	-	trixie/all
+reac-pw-dev	1.0.45	full	trixie/all
 reac-stageboxes	0.1.0	-	trixie/amd64 trixie/arm64

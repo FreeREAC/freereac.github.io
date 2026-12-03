@@ -1,0 +1,97 @@
+reac-pw (1.0.45) unstable; urgency=medium
+
+  * packaging: libreac floored at 1.12.3, whose soname is 1, at build and at
+    run time
+  * debian: drop the postinst systemctl override, the postinst no longer
+    calls systemctl
+  * release.yml: require libreac 1.12.2 (served in the full matrix)
+  * fuzz: segconf coverage floor 471 -> 466, with the change that removed the
+    knock-plan refusal and its four seeds (#112)
+  * tests: box widths come from libreac's catalogue rows, the pacer ring slot
+    from REAC_PACER_SLOT_SZ; fuzz records and sabotage patches re-pinned to
+    the folded sources
+  * folded launch: reac_phc.c in the rt-plane objects, the offload stand-ins
+    in the qdisc fuzz harness (the #139 files did not link against libreac
+    1.12)
+  * release.yml: the deb requires libreac1.12.1 and libreac-transport1.12.1
+    (1.12.0 was never served; the soname is the version)
+  * cli: each function its own comment; the prose floors say 1.12.0
+  * release: the deb waits for libreac 1.12.0's runtime packages
+  * reac-pw: build against libreac 1.12 (the pace-code member is pace_code)
+  * reac-pw: drop the leftovers for retired units, old packages and old
+    libreacs
+  * reac-pw: a knock line in reac-pw.conf gets the ordinary refusal
+  * reac-pw: stop naming a retired REAC_ROLE key, and the old daemon's ignore
+    notice
+  * tests: state the behaviour with the compatibility leftovers gone (red)
+  * tests: --box-channels must name a width a catalogue row has
+  * reac-pw: stop using the two libreac shapes libreac is dropping
+  * launch: the refusal comment in reac_launch_report.h loses a stray word
+  * launch: any negative return of arming the stamps is a refusal said by name
+  * changelog: a ref in the debian 1.0.45 entry no longer split across lines
+  * phc2sys unit: a named TAI offset, and a ptp4l check that sees -f and
+    needs no procps
+  * docs: REAC_IFACES_ALLOW_VIRTUAL, a REAC segment is a physical NIC or a
+    VLAN on one
+  * changelog: the spec and debian entries of 1.0.45 say the same, refs in
+    full
+  * tests: the phc2sys unit names its TAI offset and its ptp4l check reads
+    /proc, -i and -f (red)
+  * ifscan: a bridge, veth or tun is not a REAC segment (#101)
+  * release: reac-pw 1.0.45, the version of the hardware launch and the
+    physical-only segment
+  * qdisc: a device past the 32 held hardware forms is refused the hardware
+    form, by name
+  * qdisc: drop the includes reac_qdisc.c does not use
+  * tests: a 33rd device is not given a hardware form the exit could never
+    remove (red)
+  * launch: the health line's launch words, the knob parse and the arming
+    refusals are said by name, and tested
+  * packaging: libreac-tests floored at 1.12.0, the pass's own libreac
+  * knobs: REACPW_LAUNCH_STAMPS is a row of g_reac_knobs and of
+    docs/ENV-KNOBS.md
+  * packaging: reac-pw-phc2sys@.service, the hardware launch's clock
+  * tests: every name read through reac_conf_lookup is in g_reac_knobs and
+    docs/ENV-KNOBS.md (red)
+  * health: the line names what launches the frames, and the launch stamps
+    when armed
+  * qdisc: the hardware launch where the NIC can take it, held for the
+    daemon's life
+  * deps: libreac >= 1.12.0, the release carrying the hardware launch
+  * ci: the shared fedora-workflow-check action replaces the local
+    workflow-fedora-check.sh copy
+  * ci: fresh run on openmixer-v1 with .github#282 (deb release package)
+  * githooks: commit-msg is the shared stub of openmixer-v1 (no-local-copies)
+  * ci: fresh run on the corrected release gate (.github#265)
+  * own-macs: the source address is Ethernet's; the hunt arms run in
+    test_reac_hunt
+  * ci: the suite and the fuzz job take libreac from the FreeREAC channel
+  * tests: the devel-package test checks the libreac floor, the pc subdirs
+    and the daemon install, each broken once
+  * ci: every pull request body closes an issue
+  * ci: Fedora 45 only (Fedora 44 dropped)
+  * ci: refuse a Fedora 44 reference in the workflows
+  * release.yml: a build container of the FreeREAC channel takes
+    freereac-release (needs the release-package input of
+    Open-Mixer/.github#142)
+  * release.yml: the FreeREAC channel's dedicated release key, its
+    fingerprint from the organisation variable FREEREAC_RELEASE_KEY_FPR, and
+    its own secret names
+  * release.yml: publish to the FreeREAC channel, signed by its one key,
+    through the shared workflows' channel inputs
+  * main: the guard floor goes through knob_numeric; the unobservable errno
+    arm is dropped; ranges on every row
+  * tests: numeric knobs are also refused from --set and the conf file; the
+    guard floor is one of them (red)
+  * meson: the dropped-frames tests join the rt-planes suite
+  * sink: one publish function for the RT counters, the dropped-frames key
+    beside the other
+  * reac-pw: refuse a numeric knob that is not a number in range, by name
+  * tests: numeric knobs the daemon reads with no end pointer or range (red)
+  * reac-pw: the sink counts the audio its downstream ring refuses
+  * tests: the sink drops audio silently when the ring behind it is full (red)
+  * Autodetect: no address of this host is ever a rival master (#8)
+  * test: our own address on a mirrored port must not read as a rival master
+    (#8)
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Thu, 03 Dec 2026 10:34:00 +0000
