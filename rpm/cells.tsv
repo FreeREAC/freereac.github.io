@@ -22,5 +22,7 @@ libreac-transport-devel	1.12.2	full	fc45/aarch64 fc45/x86_64
 libreac-transport-devel	1.12.3	full	fc45/aarch64 fc45/x86_64
 reac-pw	1.0.43	-	fc44/aarch64 fc44/x86_64 fc45/aarch64 fc45/x86_64
 reac-pw	1.0.44	-	fc44/x86_64 fc45/x86_64
+reac-pw	1.0.45	full	fc45/aarch64 fc45/x86_64
 reac-pw-devel	1.0.44	-	fc44/aarch64 fc44/x86_64 fc45/aarch64 fc45/x86_64
+reac-pw-devel	1.0.45	full	fc45/noarch
 reac-stageboxes	0.1.0	-	fc44/aarch64 fc44/x86_64 fc45/aarch64 fc45/x86_64
