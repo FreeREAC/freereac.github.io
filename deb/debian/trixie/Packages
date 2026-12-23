@@ -145,6 +145,27 @@ Description: Roland REAC protocol library, development files
  Headers and the pkg-config file for building programs against libreac, such
  as a REAC endpoint for a sound server.
 
+Package: libreac-dev
+Architecture: amd64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 407
+Depends: libreac1 (= 1.13.0)
+Filename: ./amd64/libreac-dev_1.13.0_amd64.deb
+Size: 118352
+MD5sum: 4b247047c176383ce47e8fdc9df96fc1
+SHA1: 442b2b0a6294e89c3fca27e54416f6ae1b9de781
+SHA256: b565c12ba549b6a3dc6c7c28e7e933cd52bc08149096b837ec5c77e66f079da9
+SHA512: 39bcd9afd953e4eb8e418a9828e3273fddc42e736348d31545b2202d2a794ecf030568a734452c41584fb0122dbc42533f2fb43fab668f8d6067c7d90ba041cf
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC protocol library, development files
+ Headers and the pkg-config file for building programs against libreac, such
+ as a REAC endpoint for a sound server.
+
 Package: libreac-tests
 Architecture: amd64
 Version: 1.11.0
@@ -204,6 +225,28 @@ MD5sum: 3389cf5547f9bfb78209eac0295f1a5d
 SHA1: 6890d9bfeeebd557deab4fba9c38ea9e1071c561
 SHA256: 0b9cfd7efdc0a8b2e44d2df2280aeaeec87adeaf7f2b1de7ab4cc8abdd5b1e1c
 SHA512: 8aaee48ddc9f32785cc44a91d00be956477b84ae89f49a0fa058ee593361c81b9bec2f98baaf7db52fe8006aaf9965ee2790988d882cddca5d893ca63d43b205
+Homepage: https://github.com/FreeREAC/libreac
+Description: software REAC stagebox, to test a program that talks to one
+ fake_box answers on the wire the way a REAC stagebox does, so a program that
+ enrols and plays to a box can be tested without one. It is built from
+ libreac's own objects and needs no other package. It is installed in
+ /usr/libexec/libreac/tests and is of no use to anyone else.
+
+Package: libreac-tests
+Architecture: amd64
+Version: 1.13.0
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 100
+Depends: libc6 (>= 2.38)
+Filename: ./amd64/libreac-tests_1.13.0_amd64.deb
+Size: 35112
+MD5sum: c6e54230dc109457fab60964476b6d74
+SHA1: f2596ab7267c8983f971f13d7c76ae2501dd382c
+SHA256: 3dd322a10cf92508f6abf2f33c996408658d28da7c8391b7f1f7007fced0d6a6
+SHA512: 11b028d79a4adf2b2126722c2e6e3f7942d7e5f3bc64bc2258f75c9526e04d94e33f30fd22e1c574f508c205145b967def61e08207d23dff51979acb15e10d8c
 Homepage: https://github.com/FreeREAC/libreac
 Description: software REAC stagebox, to test a program that talks to one
  fake_box answers on the wire the way a REAC stagebox does, so a program that
@@ -274,6 +317,27 @@ Description: Roland REAC transport layer, development files
  Headers and the pkg-config file for building programs against libreac-
  transport.
 
+Package: libreac-transport-dev
+Architecture: amd64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 242
+Depends: libreac-transport1 (= 1.13.0), libreac-dev (= 1.13.0)
+Filename: ./amd64/libreac-transport-dev_1.13.0_amd64.deb
+Size: 72172
+MD5sum: 732648ae324d07922b2bf364d24a23a0
+SHA1: 1801a5ca97cb3cc5259d4c6f7c77845d36a09fd1
+SHA256: 76d0278f05302bb5fb6570a8b2086f16287f118fa71701fb8ecc85268b127f86
+SHA512: 590b561373e2efad3b31e79ace5943005c53084740189ded88faad075b099deab9614c3e3686a49143f558f5bc6d9b6b2ffaa17c3e76b23c45cb6e85d9779a8c
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC transport layer, development files
+ Headers and the pkg-config file for building programs against libreac-
+ transport.
+
 Package: libreac-transport1.12.2
 Architecture: amd64
 Version: 1.12.2
@@ -319,6 +383,35 @@ MD5sum: ae80e7eef155bb0872878e0424331892
 SHA1: 2d67426bdeaa5bb438724486a0b901408cd44c5e
 SHA256: b748b9e2229980846f551a86e58bc8f391371b301ad77a13612e8928258b37c5
 SHA512: 5f5aabdd6bc12dceccd672e58f6f8bfaad2344af2a1f868413edf5b35fe63624a7fabba42c3bf2991669dff6c9645232d6001572a0d77ef1195f2f4d46f9b568
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC transport layer
+ libreac-transport carries the REAC protocol of libreac over the network:
+ AF_PACKET frame receive and send over a lock-free ring, a real-time cadence
+ pacer with clock discipline, network interface and VLAN scanning, segment
+ locking, and the slave and master establishment built on libreac's state
+ machines.
+ .
+ The library holds no Linux capability itself; that belongs to the program
+ that uses it.
+
+Package: libreac-transport1
+Architecture: amd64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 150
+Depends: libreac1 (= 1.13.0), libc6 (>= 2.38)
+Breaks: libreac-transport1.12.0, libreac-transport1.12.1, libreac-transport1.12.2, libreac-transport7, reac-pw (<< 1.0.46)
+Replaces: libreac-transport1.12.0, libreac-transport1.12.1, libreac-transport1.12.2, libreac-transport7
+Filename: ./amd64/libreac-transport1_1.13.0_amd64.deb
+Size: 57252
+MD5sum: 430a2130af911fb2756a446b03b025d9
+SHA1: 26d0ce1a22cb99ca16689970ae297ee5607710e7
+SHA256: dc37f10cec5891a5de518b802dc377f8b390b1882eb1ee808aaafd2fd57db803
+SHA512: 54d66d805b6d0f3ce46c78d5ccde356efd63e79601aa56c908e4e36069962e58bf8e475c97ea3c3e8a08d5b155e44041017b46b2bf16a2dccc756e4e45977591
 Homepage: https://github.com/FreeREAC/libreac
 Description: Roland REAC transport layer
  libreac-transport carries the REAC protocol of libreac over the network:
@@ -403,6 +496,36 @@ MD5sum: 9f81e81ac0ecd91d495659b52dfdd0ce
 SHA1: 05eb3b4ba210fd5637d2723a596784261041ce14
 SHA256: d3e9d03e767cc56c0ef5ad304fa095608e8f9efd3d9e887d603755af765efb21
 SHA512: 62ca0dc5621a9ddfd4624c9fc792be0bcb465d561519af4e19233ee9491acececca4eb4806ee3ccb51374cc45902411821c3f13f66667ced6a0ba716b4fb1528
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC protocol library
+ libreac speaks Roland REAC, the protocol between Roland digital consoles and
+ their stageboxes, so a Linux machine can sit on a REAC network as an equal:
+ hear a stagebox, enrol it, and read what it is straight from its own frames,
+ its inputs and outputs, its model, its firmware.
+ .
+ It recognises a REAC frame, reads its sequence counter, detects the sample
+ rate, and decodes and encodes the 24-bit audio in both directions. It also
+ implements the REAC control plane: control blocks, head-amp records, box
+ identity, and the master and slave establishment state machines.
+
+Package: libreac1
+Architecture: amd64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 109
+Depends: libc6 (>= 2.17)
+Breaks: libreac1.12.0, libreac1.12.1, libreac1.12.2, libreac6, libreac7
+Replaces: libreac1.12.0, libreac1.12.1, libreac1.12.2, libreac6, libreac7
+Filename: ./amd64/libreac1_1.13.0_amd64.deb
+Size: 36972
+MD5sum: d27d26408ed6c76eabe8afb817315ff4
+SHA1: c44e1b05423c603bbe887202b27a71aed7cab879
+SHA256: 13450971231123b8460ea1bee44f8bb0edd82b3c7c87cc3a18850f2f8a365470
+SHA512: 26fc71f1d9858b8eb6bb15d5db7d24f1ca331cbdb11cf971de377c8e404b23cdb11b813a09654eed2b337a7703edf875b7eb6c775ca485da12a59709b246a909
 Homepage: https://github.com/FreeREAC/libreac
 Description: Roland REAC protocol library
  libreac speaks Roland REAC, the protocol between Roland digital consoles and
@@ -673,6 +796,27 @@ Description: Roland REAC protocol library, development files
  Headers and the pkg-config file for building programs against libreac, such
  as a REAC endpoint for a sound server.
 
+Package: libreac-dev
+Architecture: arm64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 407
+Depends: libreac1 (= 1.13.0)
+Filename: ./arm64/libreac-dev_1.13.0_arm64.deb
+Size: 118348
+MD5sum: 7d2abb9d92c791dc111098df90c32328
+SHA1: 4f3b47b172147213e8234851da8d86d32f19a09e
+SHA256: d34c521af9df3d1564523e2ac6971c98759b8d2ae6310f06f89376ec0b8d23e8
+SHA512: 8c99be275b8801dc4f9b4039aa038214d8b3357855f34f643103a00b6e29d9e9ef4abb1ae8da65b4e4eb588a94bcafcb869058c0348df77c9e5e129865374e83
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC protocol library, development files
+ Headers and the pkg-config file for building programs against libreac, such
+ as a REAC endpoint for a sound server.
+
 Package: libreac-tests
 Architecture: arm64
 Version: 1.11.0
@@ -754,6 +898,28 @@ MD5sum: 80e35ce27f00d1c1854196e6295d7664
 SHA1: 2317ee18281c8a0c954ad1314d64de2e0cd9bada
 SHA256: c605d19f94cbdeeee32129f41cbf6461adfed490aa6ffdb94028c3d9409395f5
 SHA512: 59bd29bd2cee06fb7a32150d58f0c99ea0c627c01279e097a4b6acddd75d3e8293f4d3c608164b2ccd76e862bee0a909737deb27cf268b07ed802f33206adbc6
+Homepage: https://github.com/FreeREAC/libreac
+Description: software REAC stagebox, to test a program that talks to one
+ fake_box answers on the wire the way a REAC stagebox does, so a program that
+ enrols and plays to a box can be tested without one. It is built from
+ libreac's own objects and needs no other package. It is installed in
+ /usr/libexec/libreac/tests and is of no use to anyone else.
+
+Package: libreac-tests
+Architecture: arm64
+Version: 1.13.0
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 144
+Depends: libc6 (>= 2.38)
+Filename: ./arm64/libreac-tests_1.13.0_arm64.deb
+Size: 33904
+MD5sum: 30827b86ba206a44b698d02437038674
+SHA1: 497c9cbff65418c4c9a03781cfbc59970f28a191
+SHA256: b1e2a24976307f28724cd4b76642753c3e4d45921adcd32797c66a28bac00e4b
+SHA512: 96adb97cbb23a24b66e9067e6f9414b5fe4bd9c8c000640080e78afe9e0f634571dc644504b7abc5aa1864134abd97f4448746e288c932b146e6b8b8599aa85c
 Homepage: https://github.com/FreeREAC/libreac
 Description: software REAC stagebox, to test a program that talks to one
  fake_box answers on the wire the way a REAC stagebox does, so a program that
@@ -845,6 +1011,27 @@ Description: Roland REAC transport layer, development files
  Headers and the pkg-config file for building programs against libreac-
  transport.
 
+Package: libreac-transport-dev
+Architecture: arm64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libdevel
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 242
+Depends: libreac-transport1 (= 1.13.0), libreac-dev (= 1.13.0)
+Filename: ./arm64/libreac-transport-dev_1.13.0_arm64.deb
+Size: 72168
+MD5sum: 6c3577cf6aa468c1df4bf55e03dbf082
+SHA1: aef6fcfea1e588112a59f5eddbb20e48cfdd9a5b
+SHA256: 009eace7b4e6144aee1067f6ccd64469421c3d9e32abdd5f63e30bc8dd52ce25
+SHA512: 3e8b55b8c54557c48a74de3a1ebf8b10a183dccfa7673b10a5efe4ffc5cafdf0326f0003078609df974d3420dfaeef52bad407abbf9abf39509b5b94ec0b9bfb
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC transport layer, development files
+ Headers and the pkg-config file for building programs against libreac-
+ transport.
+
 Package: libreac-transport1.12.1
 Architecture: arm64
 Version: 1.12.1
@@ -917,6 +1104,35 @@ MD5sum: ec896c4b84adb7a28318f361db725ead
 SHA1: 75548706543ba0f8f9e62d5aa62e18abea4d7499
 SHA256: 97acd7a49cc2dca5f8567df405b7617a3b13351c13859051cd2b2cf0dab42d5e
 SHA512: e4db5e9c3ecfb98aa163dbdac340cce235d448da99a61cb6a1d5f0611360c8ea5952875cd6517138a6252f459a025f191ee2dc1b3a06864b5bed015333956949
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC transport layer
+ libreac-transport carries the REAC protocol of libreac over the network:
+ AF_PACKET frame receive and send over a lock-free ring, a real-time cadence
+ pacer with clock discipline, network interface and VLAN scanning, segment
+ locking, and the slave and master establishment built on libreac's state
+ machines.
+ .
+ The library holds no Linux capability itself; that belongs to the program
+ that uses it.
+
+Package: libreac-transport1
+Architecture: arm64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 210
+Depends: libreac1 (= 1.13.0), libc6 (>= 2.38)
+Breaks: libreac-transport1.12.0, libreac-transport1.12.1, libreac-transport1.12.2, libreac-transport7, reac-pw (<< 1.0.46)
+Replaces: libreac-transport1.12.0, libreac-transport1.12.1, libreac-transport1.12.2, libreac-transport7
+Filename: ./arm64/libreac-transport1_1.13.0_arm64.deb
+Size: 54648
+MD5sum: 3696ba7ce01d0500d88b3e08fe3442bd
+SHA1: 64ed7ade2ba7be6c6bf33d58fb9ffd820ce122f5
+SHA256: cf22487e6ac022a81ba25a82cbfddff592091e57010f97dc7022003e2b62e7ef
+SHA512: 64a0622b193abe0e3cd9ba93614f9119087cdb7fecc13bf63fca819cd6c3632aa95b00f823a89fc316ee4c54fcabad54dc8427a4c81dbd5c7609819439b33ff8
 Homepage: https://github.com/FreeREAC/libreac
 Description: Roland REAC transport layer
  libreac-transport carries the REAC protocol of libreac over the network:
@@ -1029,6 +1245,36 @@ MD5sum: 7157f6392cf866898720ecf9f5d54084
 SHA1: 57323ef1b500c3c24e7920919ed6a8f1bb081ff8
 SHA256: c921a9eb9abf3d84ca8820f1aad383ada8fbd89b52d3d9950288671a41ac0096
 SHA512: 83104fff0c432a92c2dca24cfb21b26b4e6eeef8ca37e0358a1a1b66749b7fcfcaca3c558b6355e089fcfcb98c67718cee210b871d9d018167e7849ff3e0b7d7
+Homepage: https://github.com/FreeREAC/libreac
+Description: Roland REAC protocol library
+ libreac speaks Roland REAC, the protocol between Roland digital consoles and
+ their stageboxes, so a Linux machine can sit on a REAC network as an equal:
+ hear a stagebox, enrol it, and read what it is straight from its own frames,
+ its inputs and outputs, its model, its firmware.
+ .
+ It recognises a REAC frame, reads its sequence counter, detects the sample
+ rate, and decodes and encodes the 24-bit audio in both directions. It also
+ implements the REAC control plane: control blocks, head-amp records, box
+ identity, and the master and slave establishment state machines.
+
+Package: libreac1
+Architecture: arm64
+Version: 1.13.0
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libreac
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 145
+Depends: libc6 (>= 2.17)
+Breaks: libreac1.12.0, libreac1.12.1, libreac1.12.2, libreac6, libreac7
+Replaces: libreac1.12.0, libreac1.12.1, libreac1.12.2, libreac6, libreac7
+Filename: ./arm64/libreac1_1.13.0_arm64.deb
+Size: 35572
+MD5sum: c5ee98e716535affab50ed772116fb0c
+SHA1: 6ad8b332fc35dcadfe62d8042c3a65d1a1825179
+SHA256: 516e9095780a7d94b67327d4bafa61d0928056e681820b7550478eedda2981de
+SHA512: a2e7e6a4143cdb441c898bffe7d3fdcacde0b6a057918e65e6a7fa62e83c47aafd01888b0d5cb710c24d157a64a579d8d1676dda8c4cf26df1cbb9cfa4ad2813
 Homepage: https://github.com/FreeREAC/libreac
 Description: Roland REAC protocol library
  libreac speaks Roland REAC, the protocol between Roland digital consoles and

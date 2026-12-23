@@ -1,0 +1,59 @@
+libreac (1.13.0) unstable; urgency=medium
+
+  * release: 1.13.0, its notes name the desk that enrols a stagebox
+  * A desk stays a desk when it enrols a box
+  * tests: a desk that enrols a box is still a desk
+  * release: 1.13.0, its notes say what came in since
+  * A daemon can forbid the way past the launch queue
+  * tests: no frame goes past the queue of a port that is kept silent
+  * The box role sends fresh audio
+  * tests: what the box role sends is fresh
+  * The box role's control frames carry the inputs' audio
+  * tests: the box role's inputs run on through its control frames
+  * A clock sample that is newer than the pacer's clock reading is fresh
+  * tests: a clock sample newer than the pacer's clock reading is fresh
+  * The launch grid takes the pace of a live rate change
+  * tests: the pace on the wire after a live rate change, on launch times
+  * A tc egress drop does not hold back what is sent past the queue
+  * fuzz: the records cite the lines where the code is now
+  * The master keeps its cadence when the system clock is set back
+  * tests: the cadence on the wire when the system clock is set
+  * fuzz-cov: a listed function the report does not have is red
+  * release: 1.13.0, the head-amp values belong to a box
+  * .gitignore: three transport test programs that were missing
+  * slave: an identity answer still owed is forgotten when the session ends
+  * packaging: libreac-transport refuses the reac-pw it would break
+  * fuzz_ingest: the head-amp table is checked after the slots too
+  * The head-amp table follows a box the master takes in a slot
+  * tests: a box that takes another's place at once is sent none of its values
+  * fuzz_ingest: a master sends the table of the box it holds
+  * fake_box: FAKE_BOX_MAC makes it another box of the same model
+  * The head-amp values belong to a box: one table for each MAC
+  * test_headamp_per_box: a box in another's place is sent the other's 48 V
+  * fuzz: update line references in fuzz_grant
+  * fuzz/README: the transport harnesses stand with the rest
+  * fuzz: rx, ingest and tap are three of the harnesses
+  * fuzz_tap: a mutant record for every property, and a sabotage patch
+  * fuzz_ingest: a mutant record for every property, and a sabotage patch
+  * fuzz_rx: a mutant record for every property, and a sabotage patch
+  * fuzz: the seeds of rx, ingest and tap are written by gen-corpus
+  * reac_tap: a stream's pace saturates instead of overflowing its int
+  * fuzz: harnesses for the receive path, the master's ingest and the tap's
+    survey
+  * packaging/libreac.spec: Release reads omx_build
+  * arbitration: retire box-present-not-joining; a rival is the only segment
+    refusal
+  * tests: a box heard while we probe is refused as box-present-not-joining,
+    and a rig says it should not be (red)
+  * slave: answer the desk's identity poll on the next slot, not on the 100
+    ms grid (W5 on OHRCA)
+  * tests: the M-5000 re-hunts because our slave leaves its identity poll
+    unanswered (red)
+  * slave: which frame a unicast slot carries is a pure pick, and the RX step
+    sees the frame's bytes
+  * transport: one next_pow2 for both rings, in reac_pow2.h
+  * tests: the power-of-two ceiling has one home, ARM 8 of
+    conformance-declared-once (red)
+  * fuzz: update line references in fuzz_disco
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Wed, 23 Dec 2026 21:34:50 +0000
