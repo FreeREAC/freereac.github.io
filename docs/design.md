@@ -38,6 +38,30 @@ secrets:
   PAGES_TOKEN: ${{ secrets.FREEREAC_PAGES_TOKEN }}
 ```
 
+## Publishing several packages at once
+
+Two packages that only install together cannot be published one after the other: the first alone would leave the channel with a
+package nothing can install, and the check of the publish refuses it (`channel-installability` in `Open-Mixer/.github`). Such a
+set goes out of `staging/` in one commit for rpm and one for deb, by the workflow **publish out of staging**
+(`.github/workflows/publish-staged.yml`), started by hand:
+
+```bash
+gh workflow run publish-staged.yml -R FreeREAC/freereac.github.io -f packages='one@1.2.0 two@3.4.5'                    # dry run
+gh workflow run publish-staged.yml -R FreeREAC/freereac.github.io -f packages='one@1.2.0 two@3.4.5' -f publish=true
+```
+
+A name is the source package. Without `publish` it is a dry run and writes nothing. In this order, for rpm and deb:
+
+1. The packages are found in `staging/` with their releases. One that is missing as rpm or as deb while the channel serves it as
+   that kind is refused.
+2. Each is taken out whole, for both processors, and the channel's key must vouch for every file.
+3. The shared check asks whether the channel with all of them in it still installs everything that installs today.
+4. With `publish`, from `main` alone, they are signed and published, the rpms first.
+5. Clean systems of both processors install them: the files themselves in a dry run, from the channel after a publish.
+
+One package works the same way. The files stay in `staging/` after a publish. `promote/frozen.txt` names the releases the channel
+still serves and nothing builds any more; `promote/test-staged.sh` tries the parts on a small channel of its own.
+
 ## Populating the channel: a move, not a re-release
 
 The versions the OpenMixer channel already carries are moved here by `.github/workflows/import.yml`, run once by the merge of a

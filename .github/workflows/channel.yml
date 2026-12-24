@@ -1,0 +1,103 @@
+name: write the channel
+
+# Called by a workflow that has finished packages as artifacts of its run: it puts them into this channel, all the rpms in one
+# commit and all the debs in one after it, through the shared actions publish-rpms and publish-debs of Open-Mixer/.github with what
+# belongs to THIS channel. With "sign" off it is a dry run: the same checks against the channel as it is served, an unsigned tree,
+# nothing written, no secret read.
+#
+# Secrets (names only): FREEREAC_PACKAGES_SIGNING_KEY and FREEREAC_PACKAGES_SIGNING_PASSPHRASE sign the packages and the metadata,
+# OPENMIXER_CI_SIGNING_KEY signs the channel commit, FREEREAC_PAGES_TOKEN pushes it. Variable: FREEREAC_RELEASE_KEY_FPR, the one place
+# that pins the key.
+
+on:
+  workflow_call:
+    inputs:
+      what:
+        description: the packages and versions, for the message of the channel commit
+        type: string
+        required: true
+      rpms:
+        description: the pattern of the artifacts with the rpms; empty when there are none
+        type: string
+        default: ''
+      debs:
+        description: the pattern of the artifacts with the debs, laid out <suite>/*.deb; empty when there are none
+        type: string
+        default: ''
+      sign:
+        description: sign and publish; off is a dry run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rpm:
+    if: inputs.rpms != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: fedora:45
+    # one writer to the channel at a time, with the import; a dry run waits for nobody
+    concurrency:
+      group: ${{ inputs.sign && 'channel-import' || format('channel-dry-rpm-{0}', github.run_id) }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.rpms }}
+          merge-multiple: true
+          path: collected
+      - uses: Open-Mixer/.github/.github/actions/publish-rpms@openmixer-v1
+        with:
+          rpm-dir: collected
+          tag: ${{ inputs.what }}
+          sign: ${{ inputs.sign }}
+          matrix-set: full
+          gpg-key: ${{ secrets.FREEREAC_PACKAGES_SIGNING_KEY }}
+          gpg-passphrase: ${{ secrets.FREEREAC_PACKAGES_SIGNING_PASSPHRASE }}
+          publish-token: ${{ secrets.FREEREAC_PAGES_TOKEN }}
+          site-gpg-key: ${{ secrets.OPENMIXER_CI_SIGNING_KEY }}
+          channel: FreeREAC/freereac.github.io
+          key-file: RPM-GPG-KEY-freereac
+          committed-keys: 'false'
+          signing-fingerprint: ${{ vars.FREEREAC_RELEASE_KEY_FPR }}
+          repo-file: packaging/freereac-release/freereac.repo
+          served-url: https://freereac.github.io/rpm
+
+  deb:
+    needs: rpm
+    # a dry run answers for both; a publish stops when the rpms were not written
+    if: ${{ inputs.debs != '' && !cancelled() && (!inputs.sign || needs.rpm.result != 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: debian:trixie
+    concurrency:
+      group: ${{ inputs.sign && 'channel-import' || format('channel-dry-deb-{0}', github.run_id) }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.debs }}
+          merge-multiple: true
+          path: collected
+      - uses: Open-Mixer/.github/.github/actions/publish-debs@openmixer-v1
+        with:
+          deb-dir: collected
+          tag: ${{ inputs.what }}
+          sign: ${{ inputs.sign }}
+          matrix-set: full
+          gpg-key: ${{ secrets.FREEREAC_PACKAGES_SIGNING_KEY }}
+          gpg-passphrase: ${{ secrets.FREEREAC_PACKAGES_SIGNING_PASSPHRASE }}
+          publish-token: ${{ secrets.FREEREAC_PAGES_TOKEN }}
+          site-gpg-key: ${{ secrets.OPENMIXER_CI_SIGNING_KEY }}
+          channel: FreeREAC/freereac.github.io
+          key-file: freereac.asc
+          committed-keys: 'false'
+          signing-fingerprint: ${{ vars.FREEREAC_RELEASE_KEY_FPR }}
+          label: FreeREAC
+          release-package: freereac-release
+          changelogs-url: ''
+          served-url: https://freereac.github.io/deb
