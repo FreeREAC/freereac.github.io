@@ -1,0 +1,202 @@
+name: publish out of staging
+
+# Publishes finished packages that lie in staging/ of this channel: one package, or several that only install together, all of
+# them in ONE commit for rpm and one for deb. A machine then sees all of them or none. Nothing is built here.
+#
+# Start it by hand (Actions, "publish out of staging", Run workflow) with the source packages and their versions. As it is it is a
+# DRY RUN: it finds the packages, takes them out for both processors, checks that the channel's key vouches for each file, asks
+# whether the channel with them in it still installs everything that installs today, builds the unsigned tree, and installs the
+# files in clean systems. With "publish" set, and from main alone, it then signs and publishes, and installs them from the channel.
+# docs/design.md, "Publishing several packages at once"; the parts are in promote/staged.sh.
+#
+# The secrets are those of channel.yml, which writes the channel; the dry run is given none.
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "source packages and versions, with spaces between them: one@1.2.0 two@3.4.5"
+        required: true
+      publish:
+        description: sign and publish them (off = dry run, nothing is written to the channel)
+        type: boolean
+        default: false
+  pull_request:
+    paths: ['promote/**', '.github/workflows/publish-staged.yml', '.github/workflows/channel.yml']
+
+run-name: ${{ github.event_name != 'workflow_dispatch' && 'the checks of promote/' || format('{0} {1}', inputs.publish && 'publish' || 'dry run', inputs.packages) }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  FPR: ${{ vars.FREEREAC_RELEASE_KEY_FPR }}
+
+jobs:
+  test:
+    name: The parts on a small channel (${{ matrix.kind }})
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: rpm, image: 'fedora:45', tools: 'dnf install -y --setopt=install_weak_deps=False rpm-build rpm-sign gnupg2 python3 findutils git' }
+          - { kind: deb, image: 'debian:trixie', tools: 'apt-get update -qq && apt-get install -y --no-install-recommends dpkg-dev gnupg gpgv python3 git ca-certificates' }
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - run: ${{ matrix.tools }}
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: promote
+      - uses: actions/checkout@v4
+        with:
+          repository: Open-Mixer/.github
+          ref: openmixer-v1
+          path: shared
+      - run: promote/test-staged.sh ${{ matrix.kind }} shared
+
+  plan:
+    name: Find the packages in staging
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      names: ${{ steps.plan.outputs.names }}
+      kinds: ${{ steps.plan.outputs.kinds }}
+      staged: ${{ steps.plan.outputs.staged }}
+      systems: ${{ steps.plan.outputs.systems }}
+    steps:
+      - name: Only main publishes
+        if: inputs.publish && github.ref != 'refs/heads/main'
+        run: echo "::error::publish is for main, not for $GITHUB_REF_NAME; a dry run may read any branch"; exit 1
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          promote/staged.sh plan . "${packages[@]}" | tee "$RUNNER_TEMP/plan"
+          # The releases are the ones staged. The processors are said here: one that is missing could not be noticed otherwise.
+          jq -nRr --arg names "${packages[*]}" '
+            {rpm: {arches: ["x86_64", "aarch64"], image: "fedora:", key: "rpm/RPM-GPG-KEY-freereac"},
+             deb: {arches: ["amd64", "arm64"], image: "debian:", key: "deb/freereac.asc"}} as $kinds
+            | [inputs | split(" ") | {kind: .[0], name: .[1], version: .[2], releases: (.[3] | split(","))}] as $staged
+            | "names=\($names | gsub("@"; " "))",
+              "kinds=\([$staged[].kind] | unique | tojson)",
+              "staged=\([$staged[] | $kinds[.kind] as $k | . + {releases: (.releases | join(" ")), arches: ($k.arches | join(" ")),
+                          key: $k.key, image: ($k.image + .releases[-1])}] | tojson)",
+              "systems=\([$staged[] | {kind, release: .releases[]}] | unique | map(. as $s | $kinds[.kind] as $k | $k.arches[]
+                          | {kind: $s.kind, arch: ., image: ($k.image + $s.release),
+                             runner: (if . == $k.arches[0] then "ubuntu-24.04" else "ubuntu-24.04-arm" end)}) | tojson)"
+          ' "$RUNNER_TEMP/plan" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-script
+          path: promote/staged.sh
+          retention-days: 7
+
+  collect:
+    name: Take ${{ matrix.name }} ${{ matrix.version }} out of staging (${{ matrix.kind }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.staged) }}
+    container:
+      image: ${{ matrix.image }}
+    env:
+      KIND: ${{ matrix.kind }}
+      NAME: ${{ matrix.name }}
+      VERSION: ${{ matrix.version }}
+      KEY: ${{ matrix.key }}
+    steps:
+      - name: Install what reads the packages
+        run: |
+          if [ "$KIND" = rpm ]; then dnf install -y --setopt=install_weak_deps=False git gnupg2 python3 findutils diffutils
+          else apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates gnupg gpgv python3 dpkg-dev; fi
+          git config --global --add safe.directory '*'
+      - uses: actions/checkout@v4
+      - name: The key file holds the channel's one key
+        run: tools/check-channel-key.sh "$FPR" "$KEY"
+      - id: binaries
+        run: |
+          binaries=$(promote/staged.sh binaries "$KIND" . "$NAME" "$VERSION" | paste -sd' ')
+          echo "binaries=$binaries" | tee -a "$GITHUB_OUTPUT"
+      - uses: Open-Mixer/.github/.github/actions/promote-staged@openmixer-v1
+        env:
+          PROMOTE_FROZEN: promote/frozen.txt
+        with:
+          kind: ${{ matrix.kind }}
+          name: ${{ matrix.name }}
+          version: ${{ matrix.version }}
+          binaries: ${{ steps.binaries.outputs.binaries }}
+          releases: ${{ matrix.releases }}
+          arches: ${{ matrix.arches }}
+          commit: real
+          channel-dir: .
+          out: collected
+          vouch: 'false' # the action knows OpenMixer's key; the check with this channel's key is the next step
+      - run: |
+          promote/staged.sh only "$KIND" collected "$NAME"
+          promote/staged.sh vouch "$KIND" . "$KEY" collected
+          find collected -type f -exec sha256sum {} +
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-${{ matrix.kind }}-${{ matrix.name }}
+          path: collected
+          if-no-files-found: error
+          retention-days: 7
+
+  check:
+    name: The channel with them in it
+    needs: [plan, collect]
+    uses: ./.github/workflows/channel.yml
+    with:
+      what: ${{ needs.plan.outputs.names }}
+      rpms: ${{ contains(fromJSON(needs.plan.outputs.kinds), 'rpm') && 'staged-rpm-*' || '' }}
+      debs: ${{ contains(fromJSON(needs.plan.outputs.kinds), 'deb') && 'staged-deb-*' || '' }}
+      sign: false
+
+  publish:
+    name: Sign and publish them
+    needs: [plan, collect, check]
+    if: inputs.publish
+    uses: ./.github/workflows/channel.yml
+    with:
+      what: ${{ needs.plan.outputs.names }}
+      rpms: ${{ contains(fromJSON(needs.plan.outputs.kinds), 'rpm') && 'staged-rpm-*' || '' }}
+      debs: ${{ contains(fromJSON(needs.plan.outputs.kinds), 'deb') && 'staged-deb-*' || '' }}
+      sign: true
+    secrets: inherit
+
+  install:
+    name: Install them ${{ inputs.publish && 'from the channel' || 'from the files' }} (${{ matrix.image }} ${{ matrix.arch }})
+    needs: [plan, check, publish]
+    if: ${{ !cancelled() && !failure() && needs.check.result == 'success' }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.systems) }}
+    container:
+      image: ${{ matrix.image }}
+    steps: # no checkout: git and what it brings would hide a package that is missing
+      - uses: actions/download-artifact@v4
+        with: { name: staged-script, path: script }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'staged-${{ matrix.kind }}-*', merge-multiple: true, path: collected }
+      - uses: Open-Mixer/.github/.github/actions/add-openmixer@openmixer-v1
+        with:
+          base-url: https://freereac.github.io
+          release-package: freereac-release
+      - run: bash script/staged.sh install ${{ matrix.kind }} ${{ inputs.publish && 'channel' || 'files' }} collected

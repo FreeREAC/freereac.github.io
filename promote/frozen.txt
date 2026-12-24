@@ -1,0 +1,4 @@
+# The releases this channel still serves and nothing builds any more, "<rpm|deb> <release>" a line. A publish out of
+# staging/ leaves their trees as they are; any other release the channel serves a package in has to be staged too.
+rpm 44
+deb bookworm
