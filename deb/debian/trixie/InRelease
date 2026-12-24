@@ -4,35 +4,35 @@ Hash: SHA512
 Architectures: all amd64 arm64
 Changelogs: https://freereac.github.io/deb/changelogs/@CHANGEPATH@_changelog
 Codename: trixie
-Date: Wed, 23 Dec 2026 22:02:43 +0000
+Date: Thu, 24 Dec 2026 00:14:00 +0000
 Label: FreeREAC
 Origin: FreeREAC
 Suite: trixie
 MD5Sum:
- a86829d7ca39264b773c0ba7d89dc6f5            63603 Packages
- 1dded7cd62aa9114c867b2b01f016b2d            13858 Packages.gz
+ 03b5e510136fbf5f7479d730dcc51c42            67753 Packages
+ 824a4e13aefb685524b22dd86bd2a1c4            14867 Packages.gz
 SHA1:
- c3ad64cb839db9b7c04ca1b5fd3bc7e8c05da314            63603 Packages
- aa69a4db4add68cdaeec1ef441dd39db29e53aeb            13858 Packages.gz
+ 6dd8765b9db784383dacf345c5909a1b47277ada            67753 Packages
+ 94d24bc07594879990066ae7253bdf5808601203            14867 Packages.gz
 SHA256:
- 5e903a5fbabcba0d56790b35f6f5766c3c5cb146d3d5ab02d035d1820813e637            63603 Packages
- 77d7f1753bfaf6eb21b4b3137987cf6bab588dc7e10aaf3daef3b6873220dded            13858 Packages.gz
+ 5c4d59fad5e1f5bffb96dc85974ca170975e788dc17f1dcf7ae94765e464ea52            67753 Packages
+ acb7a0a9ad6063e82e055420bc067200e9d0787a73ef08e2fc0e55f608029c9a            14867 Packages.gz
 SHA512:
- 22a5237c85b55fee5a8d6f14616954031e104bd9f528639f031f4e33326c9dcaf6a010cfbc6ec34b274a5ecc8cb8344cb6382809fc2e5f4dc38ceebe40103332            63603 Packages
- a2ffe96db177e76d352807366424fe65453eea1b940df96c60a27c27e1407ec1530b61108617daf8d68725ff2e6ad1a90c4d0245830876347057b62ef9a00b1a            13858 Packages.gz
+ e8bfe1f00b118bcf54b02fb4db7061310d5bd3688894cc4e65fdc1ac32ff9f05cac2cd63339df38a6479e07ea1cc8f337217ebb66c29d345efba6c4ef72fb666            67753 Packages
+ 7c58c6c95f5e59871c1102769315149f5f845f8b3a9e30002dd86937b3bed4ebe3a03ce019048627492476ba9e74f354f4cf6d26c78b7a2ccba82794db5c41b2            14867 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEl8ku0OLWW2A6k9RxGnLgkpjZwPYFAmssRQMACgkQGnLgkpjZ
-wPZQfg/+JyUq6QxhBzLYRuIiJ/16sEwPlcO/lQpG/1bcrljWeEQy0QXOFB/vw1R8
-IB5HSUNhZzBSOGq6jQjfrpiHnMq7VSLWQvSLSwD4RZcvXzS0sIpFtgnOrWZaUmkX
-V53JJq/Q2GCcen5YAtD6qLU11PVfhf/PcULrjsBCQ814CTHLfAVJX8lKW+BAHdz5
-6EtU57H0LC2dwOsAm2npJOIUW5paQgUe7uo7gQyh4kVxp1NxwPy9MtCleF9FjnfU
-6g7OXQjEg0kPxZ5GqSSwg6icB1/KWklhGE2CDpo8/Sm7JA5pVbopFAJ7OGUur4fG
-KNCt+3TXAxPD+cU5LV2zMwa6pD1Pzv6vVnfLBbQXnvJIdw8UpCme3GsSQbZRpS7z
-CpfIf2b7PUPopyYaA4aQInBc+DeLYZ6x6eiVn3hb5GDczqWtZsgcIPJ52ymYaQgA
-Fu6x9RxQq/qpQqjCM8IT5UAGEOWlj2Z9kLqk43w5f6OPExegVFQOKpTfCt7HNuEf
-lPm2LaEV9r52Z5O8G9Ec0KHLcNJDEH7FUo7DBCvqdeokmRbrLWgzM/By5IICiARj
-ZLQyaA+1jQfuE0AmhvkeXp/mAoo+WUdQ5r6MwYDSmKUN2q2e5eKhDa4jqKiXTquj
-fFgas3FVrsEAhWJJzxJ/9y1qxdhhas26Bb+oNYwZQwUu3dil5es=
-=mV6L
+iQIzBAEBCgAdFiEEl8ku0OLWW2A6k9RxGnLgkpjZwPYFAmssY8kACgkQGnLgkpjZ
+wPbE+xAAnNsM6rvZvFSXYvFN15FCkiPHQtv4SnH5el4hKQsTwVfc5Ic2Dtwb/CLh
+MMphw5/VFcy9V+C8BTDAUsZPe/pfhZDuaK/o7yPuhPxL7nqKJj9H9Cc96w+mA4IB
+6Vs+0L8+nEAaRrEaah61nrlJnhGvcQmmuQUuJtcVb4xUAyAtpP4dKSw0w9i4v5Ot
+Bx+Rmj5m2pdJspgl/3MfJZ/Q58mEPa1+7jis7dU9nQKbbNUlrNZ12zachLbVW8JA
+Vq/sI9ixWNbOxkha3dWDkddPlARPAxWnCMhKjo7ZYaMrZ8WTZpxf7+Wnp1SJF+zi
+vmtTFT/5XKyYE1KX7kr0cDFKAUsp2SGUUB9BnY8n5iYbTrBd9DOLBhg7c+Oe8E8s
+zDNSEe5O3fzWQ69Sov5/DXIsAGl2LxKNc4q50yyxVnUttbNQ9kc5w5pz5zabSLMi
+Fb2eZ2iT/xJDV3LvrSvQiD3JW1CAD0nq91DruUxOsg6h/wQHVDmk9UKm/Piar1b2
+H/FTIr7fg+/1xQOk2G3ej8a8Ilrmk0MVq6kbzmXMW5La0HsF/6DlsBc7b6uSePjl
+BuMySqW8rMW+UFjQ2gFjjkk12LqQ7ngW0SBTZ/Tb+UzdgcTce3tUiU6gGxr7VKWL
+iBJevkFIGsrqgLUzk6DvfBXF9KC/y1VMDuMvNZNPqeFITVpmDEQ=
+=fdrj
 -----END PGP SIGNATURE-----

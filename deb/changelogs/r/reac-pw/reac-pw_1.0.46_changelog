@@ -1,0 +1,77 @@
+reac-pw (1.0.46) unstable; urgency=medium
+
+  * tests: the head-amp test waits for the second box
+  * tests: two head-amp tests ask libreac which cells it takes
+  * fuzz: the qdisc harness has stand-ins for the two pacer calls
+  * release: 1.0.46, checked against the libreac that keeps a desk a desk
+  * tests: the control of the late-wake test makes its own late sleeps
+  * tests: a port that stood aside for a desk stays aside when the desk
+    enrols a box
+  * release: 1.0.46, its notes say what came in since
+  * A master does not pass the kernel's drop when the clock is set back
+  * tests: no master passes the launch queue while a drop is on
+  * The slave is told the graph's quantum
+  * tests: the sink tells the slave how much one graph cycle brings
+  * The sink steers by the ring it fills
+  * tests: the sink's level loop where another device has the clock
+  * hearing-finds-a-segment waits for the second grant instead of 5 seconds
+  * A port that is down costs no CPU: the socket callbacks read an error too
+  * The launch queue is renewed when the system clock is set back
+  * release.yml: the deb requires libreac1 and libreac-transport1
+  * release: 1.0.46, the head-amp values are kept for each box
+  * reac_knock_wire: say when an answered wire is knocked on again
+  * tests: the stop stores what no tick did, a changed configuration is in
+    the file, no cell without a box
+  * fuzz/sabotage: the patches of fuzz_saved are named for the checks they
+    break
+  * reac_headamp_store: the writer is a plain thread
+  * docs: what the daemon keeps, and for which box
+  * fuzz_saved: the stored preamp values and the configured table beside them
+  * reac_headamp_saved: a box with no cell has no case of its own
+  * The preamp values a client sets are kept, for the box they were set on
+  * tests: the preamp values over a restart, and over another box in the same
+    place
+  * The head-amp door test reads the box's widths from its catalogue row
+  * fuzz.yml: the port ear and the knock link the published libreac
+  * fuzz: HARNESSES holds the port ear and the knock
+  * fuzz_knock: a model of the wire, and a record for every check
+  * fuzz_ear: a model of the port, and a record for every check
+  * fuzz/gen-corpus.c: writes the seeds of the port ear and the knock
+  * fuzz/build.sh: builds the port ear and the knock
+  * fuzz: harnesses for the port ear and the knock
+  * The head-amp door asserts a cell only when the sender took it
+  * fuzz_segconf: the harness reads [port <nic>] sections, and its records
+    name today's lines
+  * test_reac_port_table: a second master on another VLAN is the one the port
+    names
+  * reac-pw.spec: the package creates the /etc/reac-pw it owns
+  * reac-pw-listener.service: the runtime directory is named once
+  * listener: the whole-daemon test covers a port first met while running,
+    and the docs name every fault
+  * The serve gate has a test of its own
+  * The Listener's root half starts on an upgrade too, and says it is running
+  * The port table: adopt a latch it did not write, keep a host port a host
+    port
+  * One rtnetlink request-and-answer helper
+  * reac.port: a fault is one word for the console and one sentence for a
+    person
+  * A Listener port sends nothing after a reboot or a replug: the root half
+  * The machine's own network port is never marked, and its tests
+  * Listener port: the daemon hears a master before it sends, and proves its
+    silence
+  * The port guard and the port's ear (arbitration spec 2d)
+  * the port block: a kernel drop on egress, read back with tx_packets
+  * [port <nic>] listener = yes|no, and the policy for a master heard
+  * packaging/reac-pw.spec: Release reads omx_build
+  * master: the TX ring is held by trimming the pacer, so audio crosses the
+    boundary bit-exact
+  * graph clock: a driver whose clock has no name is identified by its node,
+    or refused by name
+  * rate-match: the sink holds its ring only where the graph and the wire
+    share a rate
+  * rate-match: both rings held at the clock boundary, and the correction is
+    applied
+  * tests: box-present-not-joining is retired; a heard box we are still
+    probing is no refusal
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Thu, 24 Dec 2026 00:01:38 +0000
