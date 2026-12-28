@@ -1,0 +1,43 @@
+reac-pw (1.0.47) unstable; urgency=medium
+
+  * reac-pw 1.0.47
+  * A preamp cell is sent again until a frame that left carried it
+  * A box output has one volume, and it is applied once
+  * The hold before speaking belongs to the card, and goes when the card is
+    not ours
+  * tests: the port ear's buffer holds the longest frame the copy finder
+    makes up
+  * fuzz: the include of the sizes moves no line of reac_knock_wire.c
+  * meson: a 1.0.47 is not built with a libreac before 1.14.0
+  * Give libreac the size of each frame buffer, with the published libreac too
+  * docs: the REAC node always follows, and a box never sets the clock
+  * facts-perturb-check: a time limit is not a copy
+  * box-master-slave-join: the heartbeat is counted in frames, not in seconds
+  * facts-perturb-check: show what a new red said
+  * tests: the head-amp store test takes as long as the disk takes
+  * tests: a far end is waited for until it has split off, not until nsenter
+    works
+  * facts: take the header from a commit that reac-protocol's main holds
+  * docs: omx.caps in the table of the node's properties
+  * docs: a node's name comes from the box
+  * tests: the document names the capture node that is on the graph
+  * tests: reac_node_caps compares its dB values in hundredths
+  * tests: reac_node_caps spells no protocol number
+  * tests: the hearing test reads the served box by its own name on the venue
+    wire too
+  * tests: the hearing test expects the names the box gives its nodes
+  * main: no message for a name that always fits
+  * tests: one entrance for the quick tests, on the libreac that is installed
+  * tests: reac_ifscan runs on the libreac that is installed
+  * tests: three daemon tests stay out of the caller's sound graph
+  * door: publish omx.caps for the enrolled box, so a reader learns its
+    preamps from the node
+  * A box names its own node pair: reac-capture.<box>, never the interface
+  * rt counters: one publisher, reac_rt_counter_publish, for the sink's two
+    counters and the source's one
+  * tests: one publisher for the RT counters, arm 4 of reac-code-conformance
+    (red)
+  * Comments name the tests that moved to libreac as libreac's
+  * tests: hand the library-only tests to libreac, drop four copies of its own
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Mon, 28 Dec 2026 19:54:54 +0000

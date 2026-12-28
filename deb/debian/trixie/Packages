@@ -104,6 +104,28 @@ Description: PipeWire-native Roland REAC endpoint, facts headers
  inside SPA_PROP_params) and the headers it includes. A consumer that pins
  those facts reads them from here instead of from a source checkout.
 
+Package: reac-pw-dev
+Architecture: all
+Version: 1.0.47
+Priority: optional
+Section: libdevel
+Source: reac-pw
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 135
+Depends: libreac-dev (>= 1.14.0~)
+Filename: ./all/reac-pw-dev_1.0.47_all.deb
+Size: 39736
+MD5sum: 5bcc4d3d8f17fce1631b09bf1a8c9fd8
+SHA1: a25b903716930e82a6a517c8a4dc2b9d2fa49259
+SHA256: 700c7067832edf158c281c877705d3c4a62986a4f408fdfdce7613163849ac50
+SHA512: 5805c3171c0dfb02317fecdac7ac92f443f61ac61f91d17fa3d935d2e70bf3ec7608b5f0f2f0abf91d08dbda8dd504023ca253763b432f120ba222efe64303ef
+Homepage: https://github.com/FreeREAC/reac-pw
+Description: PipeWire-native Roland REAC endpoint, facts headers
+ The public facts headers of reac-pw, installed under /usr/include/reac-pw
+ with reac-pw.pc: reac_headamp_prop.h (the per-channel head-amp key prefix
+ inside SPA_PROP_params) and the headers it includes. A consumer that pins
+ those facts reads them from here instead of from a source checkout.
+
 Package: libreac-dev
 Architecture: amd64
 Version: 1.11.0
@@ -848,6 +870,38 @@ MD5sum: cb25ae9412a027129160104d4239916a
 SHA1: 62df913c420727b99a58062ef905cddfcd4aad62
 SHA256: e259778455759f26d137c5006fc0c6082897b166f5fe4b93484db8f0af53a62b
 SHA512: 7c8627852e10434fadc36f359b209eb360b5a349519c685a56323e6f2754ccbf88d3d90ff1dc0db2fb95ac7edde7e73820d676dbcfe54ecf9f0569ea55fdea0e
+Homepage: https://github.com/FreeREAC/reac-pw
+Description: PipeWire-native Roland REAC endpoint
+ reac-pw puts Roland REAC stageboxes on your Linux audio graph. Plug a box into
+ a network port and its inputs appear as PipeWire capture channels and its
+ outputs as playback channels, sized and named from what the box itself says
+ on the wire, with its firmware alongside. No configuration and no model list
+ to keep up to date.
+ .
+ It can also be the master of a REAC segment, driving the clock so that a
+ stagebox slaves to this machine, or a slave that locks to a desk's cadence
+ and returns its inputs upstream.
+ .
+ The package runs reac-pw as a user service, without root: it gives the
+ daemon the file capabilities it needs for raw network frames, VLAN
+ sub-interfaces and real-time scheduling. A small system service keeps
+ NetworkManager off the network interfaces reac-pw serves.
+
+Package: reac-pw
+Architecture: amd64
+Version: 1.0.47
+Priority: optional
+Section: sound
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 420
+Depends: libc6 (>= 2.38), libpipewire-0.3-0t64 (>= 1.3.81), libreac-transport1 (>= 1.14.0), libreac1 (>= 1.14.0), init-system-helpers (>= 1.52), pipewire, libcap2-bin, iproute2
+Recommends: linuxptp
+Filename: ./amd64/reac-pw_1.0.47_amd64.deb
+Size: 160324
+MD5sum: f234bf20c308d8259467ed4e398a005a
+SHA1: eb553f9bb04475543dda9a999484748e90f1a199
+SHA256: 7c4b59350fe6485355d21f929b2a1922c456240399ad2c0f80fd2b365d1769ca
+SHA512: 8bc305c0ee102984b4e931e3eaec86464ad4377abf4e6d67d83edd46c6b91206098ad1565cc17d0346e1922b53d7dc13dfa148d6712473266248ffb5fa49682f
 Homepage: https://github.com/FreeREAC/reac-pw
 Description: PipeWire-native Roland REAC endpoint
  reac-pw puts Roland REAC stageboxes on your Linux audio graph. Plug a box into
@@ -1752,6 +1806,38 @@ MD5sum: de380fccd823a76564e3e946b9741ab2
 SHA1: 8a2a83a94a92e1ac76820b4be731e0d8d4b6106a
 SHA256: 0aee120a9e2116654bdd68dc10dc8f78ea21057d8a9b6670a9b03eb474e6faaa
 SHA512: 9d010d1bfdf40a3bf4e413d14d770fd52da101c6c02d25f18bcb5814ca5fa5e2fe4a4f7ab8a6174b1b4c2afa77a9abf889e527559bd8612dbd193becd3ec9c7f
+Homepage: https://github.com/FreeREAC/reac-pw
+Description: PipeWire-native Roland REAC endpoint
+ reac-pw puts Roland REAC stageboxes on your Linux audio graph. Plug a box into
+ a network port and its inputs appear as PipeWire capture channels and its
+ outputs as playback channels, sized and named from what the box itself says
+ on the wire, with its firmware alongside. No configuration and no model list
+ to keep up to date.
+ .
+ It can also be the master of a REAC segment, driving the clock so that a
+ stagebox slaves to this machine, or a slave that locks to a desk's cadence
+ and returns its inputs upstream.
+ .
+ The package runs reac-pw as a user service, without root: it gives the
+ daemon the file capabilities it needs for raw network frames, VLAN
+ sub-interfaces and real-time scheduling. A small system service keeps
+ NetworkManager off the network interfaces reac-pw serves.
+
+Package: reac-pw
+Architecture: arm64
+Version: 1.0.47
+Priority: optional
+Section: sound
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Installed-Size: 468
+Depends: libc6 (>= 2.38), libpipewire-0.3-0t64 (>= 1.3.81), libreac-transport1 (>= 1.14.0), libreac1 (>= 1.14.0), init-system-helpers (>= 1.52), pipewire, libcap2-bin, iproute2
+Recommends: linuxptp
+Filename: ./arm64/reac-pw_1.0.47_arm64.deb
+Size: 154044
+MD5sum: bc4300e042f91f8f636331c611780897
+SHA1: babe532ccd2824c53e6b8d9f314b82046048ea2a
+SHA256: cda3dffeff5f6eae155b0bc07ffa10b7aa9f3089cd64d600fa2b5a6bfb3ecb8a
+SHA512: 042ef0a52e6bb2456a701c37a25a35b57c87c38c90a15cb887b6a0660f746c3920044ee12c90f6ab4189d39a4313ac24f8ade55a3b999b8f69df4acb766816e4
 Homepage: https://github.com/FreeREAC/reac-pw
 Description: PipeWire-native Roland REAC endpoint
  reac-pw puts Roland REAC stageboxes on your Linux audio graph. Plug a box into

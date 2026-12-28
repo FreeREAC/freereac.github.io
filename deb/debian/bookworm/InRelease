@@ -4,7 +4,7 @@ Hash: SHA512
 Architectures: amd64 arm64
 Changelogs: https://freereac.github.io/deb/changelogs/@CHANGEPATH@_changelog
 Codename: bookworm
-Date: Mon, 28 Dec 2026 19:10:28 +0000
+Date: Mon, 28 Dec 2026 20:06:20 +0000
 Label: FreeREAC
 Origin: FreeREAC
 Suite: bookworm
@@ -22,17 +22,17 @@ SHA512:
  cc2695cfee8f6fd3adfceb4d528cb2f0b1d45c2080fbe90f2fa8680a16c8949967f9b9ab4625cd028a48cb7b8023ef77694c521065d7d92a0721970110a9c2cb             4401 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEl8ku0OLWW2A6k9RxGnLgkpjZwPYFAmsytCUACgkQGnLgkpjZ
-wPYN2hAAkf/eHbXmmTuwtsikInjkcpyzW/BF+Tk8KTSc0BMwYzcvhKbQbLt+xuta
-AY+mM3TnNdHRTi2k0L8XJIvYJd1is8mx5x5hKeEEeeTzmy76IWo7gwoPf+Y50wXr
-VQclwDSqsUxlOHSJ5jpDY52D2bOANFhaU+ohCwR/AnrtMbu5h3oB0yE4FooO5SNj
-TtevIa5rNymZSR9hwvCOQzbOgQimjWYdlVHGk5xOwPwY9ju8ZVaf/CAO/d8QgWzt
-ZnDTvCL8HoJV5Aww1Q3uBjgiQUiQwtkFOqRJDsn5sj/+a0xIGuYoYRFNnIvUowOU
-ZaAmYTRVEhGvwBUX2jrUlEOCDTWv0TcPdgbaLnecJU50F6iBouWWi2R+LcQ6mTST
-wM70BD3WsNUIIBRWb83oeRKBZgf+lq8CUoPJH6VlEsGucjoxe+gq7W3FG+IATlFs
-ztYnlmgNwY7BwuEc3xzURJs8DxtBbXeFh+WxC55Kb+G40V/6GpHcn8vjmndtnH5a
-rgVsx0UBCfJA2Io/uIErvaTtvtMWs7cRk0ZJfh7I6pTeupyBFHZIv/Qmj+wPcXc8
-Nb5PslEEnZiSsYOzl1qPvjCbT+fpCg1ri9AcmG7ymD7VEkgoJ2F1a7tjPHACXrjS
-P+me9onOotB68bGTb1YTgF9kmTyaV+ezsO/n1b4X8F9g2O6pCts=
-=Yi/n
+iQIzBAEBCgAdFiEEl8ku0OLWW2A6k9RxGnLgkpjZwPYFAmsywT0ACgkQGnLgkpjZ
+wPbNlQ//f+sTxNVwsCMoq8JJPDv5zozD8Jevs1y2Sn88p9SgdFubo3S8jvldjNwU
+GSi9zoSWFsSEUVL1/WLo9VYMZacFBRSkhgwe9ANU2WOJ/QCJLfs2pbe7lThj8yVJ
+/E+GKeb91grabNv/8z8y/XHA8teH8s/fv2smpZsWAArLbLMAVnzlkeeJt2XgraDS
+VrCFZRuNxYU4P2r/VfFCvq5tSJxH9ygjV+ZjM4V83Hd6EKCGJwn2jWq5Qx/gvGGx
+yDWAVb7NR9rulrITZnIUcwZowksf6d3gvCprk2ghIJz8E0uhb+UaKwS2R+TKu3nk
+5Y4x+YUTKCgGtHCgpXssqAcYEEs2Ty63g+OwGOxzAezzm71vvr08E3WpQ/+M8oXh
+tjkTUAW67V76x3KxiHipGlTcHW6ki/v7cqW5Q5Rx0htR96EIdA/6T9+D76lWKiWc
+7N+aGab1FXXnxedtxL1neoauHx01y27pLSL1/CjmMn6Qz1+ldiHiK2NNA5phsozb
+TIqOcLBCIKejJWBuDimC8QfOVZbhGFo4amfewEicTLrNXg4s9ccHsVTpHrmwOy7J
+L6FHOq9kHa45Np2+qgsh7V9IfWBM4QQVaXQod+iAWcoR2nbyU8rgCtA5+Ti7KiBy
+0RF7h4J0GJXHpRDqoGo+1CwrQnvUAJ716JsTHLyY+EhnV6wRB54=
+=stpA
 -----END PGP SIGNATURE-----
