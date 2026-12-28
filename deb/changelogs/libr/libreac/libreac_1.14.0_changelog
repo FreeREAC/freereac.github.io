@@ -1,0 +1,41 @@
+libreac (1.14.0) unstable; urgency=medium
+
+  * libreac 1.14.0
+  * tests: a box that is master of its wire does not set the console's clock
+  * ci: the grammar step brings a Java runtime when there is none
+  * tests: the far end is waited for until it has split off, not until
+    nsenter works
+  * tests: the Python binding's own tests run in make test
+  * tests: the box registry and the encoder take the cases only reac-pw had
+  * docs: a stage box never sets the clock
+  * packaging: libreac refuses the reac-aes67 it would break too
+  * tests: three wire tests in a namespace move in from reac-pw, third part
+  * tests: the engines' own tests move in from reac-pw, second part
+  * tests: the control plane's own tests move in from reac-pw, first part
+  * fuzz: the receiver's coverage counts the ring's inner functions
+  * ci: prove every mutant record and the seed corpus on every push
+  * ci: compare the committed facts with reac-protocol, and refuse a skipped
+    namespace test
+  * gitignore: the binary of tests/test_ring_door.c
+  * gitignore: the binary of tests/test_capacity.c
+  * packaging: libreac-transport refuses the reac-pw it would write past
+  * fuzz: the six records of reac_ring.c name its new lines
+  * reac_ring_init: clear the counters and the busy flags too
+  * packaging: libreac refuses the reac-pw it would break
+  * ci: a change's packages run the tests of the programs that use them
+  * tests: the fuzz harnesses' properties hold in make test too
+  * ring: state the door in the header; a refused read zero-fills the planes
+  * ring door test: a refused read must leave silence in the planes (red)
+  * reac_downstream_build, reac_decode: take the output capacity and refuse a
+    short buffer
+  * abi-layout: struct reac_tap grows by 360 bytes with the ring it embeds
+  * reac_ring: refuse NULL planar/dst/planes and enforce single writer,
+    single reader
+  * test: a second writer or reader thread moves head and tail unchallenged
+    (red)
+  * test: reac_ring_write / reac_ring_read_planar dereference NULL planar,
+    dst and planes (red)
+  * reac_ring: carry the door's counters (refused, spsc_violations) and busy
+    flags
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Mon, 28 Dec 2026 19:00:20 +0000
