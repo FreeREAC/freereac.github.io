@@ -1,0 +1,7 @@
+reac-pw (1.0.48) unstable; urgency=medium
+
+  * release: 1.0.48, needs libreac 1.14.1
+  * qdisc: the etf catch-up budget is libreac's, taken from the lead
+  * headamp restart test: a gain set to 0 is kept, on the wire too
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Thu, 31 Dec 2026 14:57:58 +0000
