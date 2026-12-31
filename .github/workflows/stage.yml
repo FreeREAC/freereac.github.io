@@ -1,0 +1,93 @@
+name: stage a release
+
+# Called by the release.yml of a package repository when its tag v<version> has built the packages: they are signed with this
+# channel's key and laid in staging/ of this channel, the rpms first, and attached to the GitHub release of the tag, which stays a
+# DRAFT. No machine reads staging/ unless it was told to. What puts them in the channel is the run "publish out of staging"
+# (publish-staged.yml), started by hand with one package or with several that only install together; the draft is published then.
+# docs/design.md, "Releasing a new build".
+#
+#   stage:
+#     needs: [rpm, deb]
+#     if: github.ref_type == 'tag'
+#     uses: FreeREAC/freereac.github.io/.github/workflows/stage.yml@main
+#     with: { rpms: '<name>-rpms-fc*', debs: '<name>-debs-*' }
+#     secrets: inherit
+#
+# The caller grants contents: write (its GitHub release) and issues: write (the issue of a failed one). The secrets are those of
+# channel.yml.
+
+on:
+  workflow_call:
+    inputs:
+      rpms:
+        description: the pattern of the artifacts with the rpms
+        type: string
+        required: true
+      debs:
+        description: the pattern of the artifacts with the debs, laid out <suite>/*.deb
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    name: Sign and lay in staging
+    uses: ./.github/workflows/channel.yml
+    with:
+      what: ${{ github.ref_name }}
+      rpms: ${{ inputs.rpms }}
+      debs: ${{ inputs.debs }}
+      # a tag alone writes: called from anything else this is a dry run
+      sign: ${{ github.ref_type == 'tag' }}
+      staging: true
+    secrets: inherit
+
+  release:
+    name: Attach them to the draft of the release
+    needs: staging
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # the notes are the commit subjects since the previous tag
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Open-Mixer/.github/.github/actions/changelog@openmixer-v1
+        with:
+          tag: ${{ github.ref_name }}
+          notes-file: ${{ runner.temp }}/release-notes.md
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: signed-*
+          merge-multiple: true
+          path: signed
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ls -l signed
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release upload "$TAG" signed/* --clobber
+
+  report:
+    name: Report a release that was not staged
+    needs: [staging, release]
+    if: ${{ always() && github.ref_type == 'tag' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      actions: read
+    steps:
+      - uses: Open-Mixer/.github/.github/actions/release-failure-issue@openmixer-v1
+        with:
+          tag: ${{ github.ref_name }}
+          token: ${{ github.token }}
+          workflow: staging

@@ -20,23 +20,24 @@ repository file and its one key, and nothing else. A machine that wants only REA
 
 ## Releasing a new build
 
-A release is a tag `v<version>` on the package repository, as before. Its `release.yml` calls the shared workflows of
-`Open-Mixer/.github` with this channel as the target (the new inputs `key-file`, `committed-keys`, `signing-fingerprint`,
-`repo-file`, `label`: `Open-Mixer/.github/docs/release-operations.md`):
+A release of `libreac` or `reac-pw` has two steps, so that packages which need each other's new versions can be built one after the
+other and still reach the machines together.
 
-```yaml
-with:
-  target-repo: FreeREAC/freereac.github.io
-  base-url: https://freereac.github.io
-  key-file: RPM-GPG-KEY-freereac        # freereac.asc for the deb
-  committed-keys: false
-  signing-fingerprint: ${{ vars.FREEREAC_RELEASE_KEY_FPR }}
-  repo-file: packaging/freereac-release/freereac.repo
-secrets:
-  OPENMIXER_PACKAGES_SIGNING_KEY: ${{ secrets.FREEREAC_PACKAGES_SIGNING_KEY }}
-  PACKAGES_SIGNING_PASSPHRASE: ${{ secrets.FREEREAC_PACKAGES_SIGNING_PASSPHRASE }}
-  PAGES_TOKEN: ${{ secrets.FREEREAC_PAGES_TOKEN }}
-```
+1. **The tag** `v<version>` on the package repository. Its `release.yml` builds the packages with the shared workflows of
+   `Open-Mixer/.github` (`stage: build`) and calls `.github/workflows/stage.yml` of this repository, which signs them with this
+   channel's key, lays them in `staging/` and attaches them to a **draft** of the GitHub release. No machine gets them yet.
+2. **The publish**, by hand: the run **publish out of staging** of the next section, with one package or several. Then the draft:
+   `gh release edit v<version> --draft=false -R FreeREAC/<repository>`.
+
+A package can be built against another one that is still in `staging/`: with the variable `OMX_RELEASE_UNIT` on its repository
+(`<source>=<version>`) the shared workflows read `staging/` beside the channel while they build a tag or a run started by hand. It
+is set for that release and removed after it. A machine does the same with `staging/rpm/freereac-staging.repo`, or with the
+input `staging` of the shared action `add-openmixer`, for dnf and for apt.
+
+What belongs to this channel (its key files, its fingerprint, its label, its repository file) is written once, in
+`.github/workflows/channel.yml`, which both `stage.yml` and `publish-staged.yml` call.
+
+`reac-stageboxes`, which nothing is built against, and `freereac-release` (`release-package.yml`) are published by their tag.
 
 ## Publishing several packages at once
 
