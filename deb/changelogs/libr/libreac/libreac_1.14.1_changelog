@@ -1,0 +1,9 @@
+libreac (1.14.1) unstable; urgency=medium
+
+  * libreac 1.14.1
+  * docs: ETF-PACING says what the qdisc's delta bounds, and the present
+    figures
+  * etf: a stall of the machine sends the queued frames late instead of
+    losing them
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Thu, 31 Dec 2026 14:06:28 +0000

@@ -1,19 +1,19 @@
 Architectures: all amd64 arm64
 Changelogs: https://freereac.github.io/deb/changelogs/@CHANGEPATH@_changelog
 Codename: trixie
-Date: Mon, 28 Dec 2026 20:06:22 +0000
+Date: Thu, 31 Dec 2026 14:15:56 +0000
 Label: FreeREAC
 Origin: FreeREAC
 Suite: trixie
 MD5Sum:
- 7bb644409e49d190053b5f0c527f2530            82561 Packages
- c73bc2cc19f149af724ed211de1ce0fa            18739 Packages.gz
+ f8604abfa1057a23757607180c547fa7            93218 Packages
+ 0ca0e47b4420a77ad6802c361936f863            20736 Packages.gz
 SHA1:
- ab1bad863602676bc4913e7e22531daa0979e08d            82561 Packages
- 5d86987381a8647e36cf02c6f080cb80b90ee009            18739 Packages.gz
+ 522cb9620246e95bed6536f606c0a9a789a9858e            93218 Packages
+ 476e32cd4d96f1d305d24bea4ed7b21a9eb22fcc            20736 Packages.gz
 SHA256:
- e71781f20fd8a715915561d92125d8864ee4f472bda76056c92d13a88dff2322            82561 Packages
- c5fb7c6ba033f53a20e2f5eae96bc7f89b38d97532b0d55e8ac95408f4809dac            18739 Packages.gz
+ aa787c3ffd2a8c20c0b664a84588b5f2433a0593ce9b9ef0a2f50007cba0fde3            93218 Packages
+ 4729492055b5d2b14dd6c266d1e94d1f7b12adf9cd71f93990a52c32cbf88528            20736 Packages.gz
 SHA512:
- e8f196032ccee23ba565fc28454edad882db46e618d393c35777b4e67b4a83fcedefca2a7eae99374b4bb7f37d5d65462a7b7d74302c28921e7ed302d2bb5eae            82561 Packages
- 61d51e3638e022a515c4661e8009a0f60afab19dc38185a7c9989a0ac2d3b81fe914fe4632f8bd84c315d087a1641b46b07459d206f4c9dd3df30f5f930d9403            18739 Packages.gz
+ 3cfd3f032cce8139c9e0e688f1fe13dec1d50ef358909839b85187a81a4bcea55e72efa4366630d06e4efcbfc40164fb9aac0d3af311be9be591d047318df4dc            93218 Packages
+ 1eb3d72dbc4588406073b5b7be97ba8a2447769ed33e49b0ff6ad1b72866780313bc901d78fc2140dda27e9e6bfc5645454461364dc824e031d9ff060a171073            20736 Packages.gz
