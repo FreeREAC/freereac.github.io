@@ -1,11 +1,18 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <title>FreeREAC package repository</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:4rem auto;padding:0 1.5rem}code,pre{background:#f4f4f5;border-radius:.3rem}code{padding:.1rem .3rem}pre{padding:1rem;overflow-x:auto}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}code,pre{background:#1e1e21}}</style>
 <h1>FreeREAC package repository</h1>
-<p>The package repository of FreeREAC: signed packages of <code>libreac</code>, <code>reac-pw</code> and <code>reac-stageboxes</code> for Fedora and Debian, with a signing key of its own.</p>
-<pre><code>sudo curl -fsSLo /etc/pki/rpm-gpg/RPM-GPG-KEY-freereac https://freereac.github.io/rpm/RPM-GPG-KEY-freereac
-sudo curl -fsSLo /etc/yum.repos.d/freereac.repo https://freereac.github.io/rpm/freereac.repo
-sudo dnf install reac-pw</code></pre>
-<p>Repository metadata and every package are GPG-signed. See the <a href="https://github.com/FreeREAC/freereac.github.io">repository</a> for the design.</p>
+<p>The package repository of FreeREAC: signed packages of <code>libreac</code>, <code>reac-pw</code> and <code>reac-stageboxes</code> for Fedora 45 and Debian trixie, with a signing key of its own.</p>
+<pre><code># Fedora 45
+sudo dnf install https://freereac.github.io/rpm/freereac-release.noarch.rpm
+sudo dnf install reac-pw
+
+# Debian trixie, Raspberry Pi OS
+curl -fsSLO https://freereac.github.io/deb/freereac-release.deb
+sudo apt install ./freereac-release.deb
+sudo apt update
+sudo apt install reac-pw</code></pre>
+<p>Repository metadata and every package are GPG-signed. See the <a href="https://github.com/FreeREAC/freereac.github.io">repository</a> for the design, and <a href="https://freereac.github.io/freereac-www/">the FreeREAC website</a> for what the packages do.</p>

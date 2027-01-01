@@ -11,14 +11,21 @@ The package repository of FreeREAC, the free implementation of the Roland REAC a
 | `rpm/RPM-GPG-KEY-freereac`, `deb/freereac.asc` | the one public signing key |
 | `import/manifest.txt` | the exact files moved in from the OpenMixer channel |
 
+Fedora 45 and Debian trixie receive new versions. Fedora 44 and Debian bookworm stay served as they are and receive none.
+
 Install:
 
 ```bash
-sudo curl -fsSLo /etc/pki/rpm-gpg/RPM-GPG-KEY-freereac https://freereac.github.io/rpm/RPM-GPG-KEY-freereac
-sudo curl -fsSLo /etc/yum.repos.d/freereac.repo https://freereac.github.io/rpm/freereac.repo
+# Fedora 45
+sudo dnf install https://freereac.github.io/rpm/freereac-release.noarch.rpm
 sudo dnf install reac-pw
+
+# Debian trixie, Raspberry Pi OS
+curl -fsSLO https://freereac.github.io/deb/freereac-release.deb
+sudo apt install ./freereac-release.deb
+sudo apt update
+sudo apt install reac-pw
 ```
 
-Every package and the repository metadata are signed (`gpgcheck=1`, `repo_gpgcheck=1`); the channel keeps the newest 2 versions
-of each package. The design, the release path, the way packages are moved in and the order of the prune of the OpenMixer
+Every package and the repository metadata are signed (`gpgcheck=1`, `repo_gpgcheck=1`). The design, the release path, the way packages are moved in and the order of the prune of the OpenMixer
 channel's copies are in [docs/design.md](docs/design.md).
